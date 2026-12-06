@@ -32,9 +32,9 @@ function friendlyError(error) {
     return (error && error.message) || 'Something went wrong.';
 }
 
-function icon(name) {
+function icon(name, outlined = false) {
     const span = document.createElement('span');
-    span.className = 'material-icons-round';
+    span.className = outlined ? 'material-icons-outlined' : 'material-icons-round';
     span.textContent = name;
     return span;
 }
@@ -54,14 +54,14 @@ function visibleBooks() {
     });
 }
 
-function actionButton(className, label, iconName, bookId) {
+function actionButton(className, label, iconName, bookId, outlined = false) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `icon-btn ${className}`;
     btn.dataset.id = bookId;
     btn.title = label;
     btn.setAttribute('aria-label', label);
-    btn.appendChild(icon(iconName));
+    btn.appendChild(icon(iconName, outlined));
     return btn;
 }
 
@@ -92,7 +92,7 @@ function render() {
         actions.className = 'col-actions';
         const group = document.createElement('div');
         group.className = 'actions';
-        group.appendChild(actionButton('view', 'View details', 'visibility', book.id));
+        group.appendChild(actionButton('view', 'Book details', 'info', book.id, true));
         if (isOwner) {
             group.appendChild(actionButton('edit', 'Edit book', 'edit', book.id));
             group.appendChild(actionButton('remove', 'Delete book', 'delete_outline', book.id));
