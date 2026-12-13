@@ -1,0 +1,22 @@
+name: Keep Supabase active
+
+# Runs a tiny read against the database once a day so the free-plan project
+# is never considered inactive (Supabase pauses free projects after ~1 week
+# without database activity). Can also be run by hand from the Actions tab.
+on:
+  schedule:
+    - cron: '17 14 * * *'   # every day at 14:17 UTC
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query the books table
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 10 \
+            "https://kfxookkfuppmgvimnhca.supabase.co/rest/v1/books?select=id&limit=1" \
+            -H "apikey: sb_publishable_7eLmQ9VHCt95DnL5huA2AA_NAbJo4Nz" \
+            -H "Authorization: Bearer sb_publishable_7eLmQ9VHCt95DnL5huA2AA_NAbJo4Nz"
+          echo
+          echo "Supabase responded OK"
